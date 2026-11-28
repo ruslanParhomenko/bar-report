@@ -74,14 +74,14 @@ export default function DiffScheduleTips({
       <TableHeader>
         <TableRow>
           <TableHead />
-          <TableHead className="bg-background sticky left-0 z-10 w-30 truncate pr-1 pl-2 text-xs">
+          <TableHead className="bg-background sticky left-0 z-10 truncate pr-1 pl-2 text-xs">
             schedule - tips
           </TableHead>
 
           {days.map((day) => (
             <TableHead
               key={day}
-              className="text-bl w-8.5 border-0 p-0 text-center text-xs"
+              className="text-bl border-0 p-0 text-center text-xs"
             >
               {day}
             </TableHead>
@@ -98,11 +98,11 @@ export default function DiffScheduleTips({
               "hover:[&>td]:bg-muted",
             )}
           >
-            <TableCell className={cn("text-rd w-6 text-[11px]!")}>
+            <TableCell className={cn("text-rd text-[11px]!")}>
               {i + 1}
             </TableCell>
-            <TableCell className="bg-background group-hover:text-gn sticky left-0 z-10 w-30 truncate pr-1 pl-2">
-              {n.name}
+            <TableCell className="bg-background group-hover:text-gn sticky left-0 z-10 truncate pr-1 pl-2">
+              {n.name.split(" ")[0] + " " + n.name.split(" ")[1][0]}
             </TableCell>
 
             {days.map((d) => {
@@ -116,7 +116,7 @@ export default function DiffScheduleTips({
                 <TableCell
                   key={d}
                   className={cn(
-                    "group-hover:text-gn w-12.5 border-x text-center text-xs",
+                    "group-hover:text-gn border-x px-0! text-center text-[10px]",
                     isEqual
                       ? "text-gr/40"
                       : hoursSchedule !== 0 && hoursTips === 0

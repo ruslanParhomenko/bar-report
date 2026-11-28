@@ -11,17 +11,21 @@ export default function PrintButton({
   className,
   disabled = false,
   size = 18,
+  typePrint = "A4",
+  mode = "landscape",
 }: {
   componentRef?: React.RefObject<HTMLDivElement | null> | null;
   className?: string;
   disabled?: boolean;
   size?: number;
+  typePrint?: "A4" | "A3" | "A5" | "Letter" | "Legal" | "Tabloid" | "Custom";
+  mode?: "landscape" | "portrait";
 }) {
   const ref = componentRef || useContext(RefContext);
   const handlePrint = useReactToPrint({
     contentRef: ref as any,
     pageStyle: `
-  @page { size: A4 landscape;margin: 4mm; }
+  @page { size: ${typePrint} ${mode};margin: 4mm; }
   @media print {
     body {-webkit-print-color-adjust: exact}
     .no-print {display: none !important}

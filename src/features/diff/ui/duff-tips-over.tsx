@@ -39,7 +39,7 @@ const formatDiff = (min: number): string => {
   const m = abs % 60;
   if (h === 0) return `${sign}${m}м`;
   if (m === 0) return `${sign}${h}ч`;
-  return `${sign}${h}ч ${String(m).padStart(2, "0")}м`;
+  return `${sign}${h}ч ${String(m).padStart(2, "0")}`;
 };
 
 export default function DiffTipsOver({
@@ -143,14 +143,14 @@ export default function DiffTipsOver({
       <TableHeader>
         <TableRow>
           <TableHead />
-          <TableHead className="bg-background sticky left-0 z-10 w-30 truncate pr-1 pl-2 text-xs">
+          <TableHead className="bg-background sticky left-0 z-10 truncate pr-1 pl-2 text-xs">
             schedule - tips
           </TableHead>
 
           {days.map((day) => (
             <TableHead
               key={day}
-              className="text-bl w-8.5 border-0 p-0 text-center text-xs"
+              className="text-bl border-0 p-0 text-center text-xs"
             >
               {day}
             </TableHead>
@@ -167,9 +167,9 @@ export default function DiffTipsOver({
               "hover:[&>td]:bg-muted",
             )}
           >
-            <TableCell className="text-rd w-6 text-[11px]!">{i + 1}</TableCell>
+            <TableCell className="text-rd text-[11px]!">{i + 1}</TableCell>
             <TableCell className="bg-background group-hover:text-gn sticky left-0 z-10 w-32 truncate pl-1 text-[11px]!">
-              {n.name}
+              {n.name.split(" ")[0] + " " + n.name.split(" ")[1][0]}
             </TableCell>
 
             {days.map((d) => {
@@ -180,17 +180,17 @@ export default function DiffTipsOver({
               return (
                 <TableCell
                   key={d}
-                  className="group-hover:text-gn w-12.5 border-x p-0 text-center text-xs"
+                  className="group-hover:text-gn border-x p-0 text-center text-xs"
                 >
                   <div className="flex flex-row items-center justify-center gap-1">
-                    <span className="text-gn text-[11px]">{extra}</span>
+                    <span className="text-gn text-[10px]">{extra}</span>
 
                     {(!!diff || !!diffEnd) && (
-                      <div className="divide-border flex flex-col divide-y text-[11px]">
-                        <div className="text-muted-foreground min-h-3 px-0.5 leading-3.5 whitespace-nowrap">
+                      <div className="divide-border flex flex-col divide-y text-[10px]">
+                        <div className="text-muted-foreground min-h-3 px-0 leading-3.5 whitespace-nowrap">
                           {diff ? formatDiff(diff) : ""}
                         </div>
-                        <div className="text-gn min-h-3 px-0.5 leading-3.5 whitespace-nowrap">
+                        <div className="text-gn min-h-3 px-0 leading-3.5 whitespace-nowrap">
                           {diffEnd ? formatDiff(diffEnd) : ""}
                         </div>
                       </div>

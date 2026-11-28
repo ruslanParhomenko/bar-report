@@ -127,6 +127,9 @@ export default function ActionButtons({
         </button>
       )}
       {has("print") && <PrintButton className={iconCn} size={size} />}
+      {has("print-portrait") && (
+        <PrintButton className={iconCn} size={size} mode="portrait" />
+      )}
       {has("mail") && tab && (
         <SendScreenButton patch={tab} className={iconCn} size={size} />
       )}

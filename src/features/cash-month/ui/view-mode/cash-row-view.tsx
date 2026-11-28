@@ -70,16 +70,16 @@ export default function CashRowView({
         return (
           <TableRow
             key={row.key}
-            className="h-7 border-y [&>td]:py-0 [&>td]:text-xs"
+            className="h-7 border-y [&>td]:px-0.5 [&>td]:py-0 [&>td]:text-xs"
           >
             <TableCell
-              className={cn("border-r pr-2 text-right text-xs", row.colorText)}
+              className={cn("border-r pr-2! text-right text-xs", row.colorText)}
             >
               {total}
             </TableCell>
             <TableCell
               className={cn(
-                "bg-background sticky left-0 text-left text-xs font-medium md:bg-transparent",
+                "bg-background sticky left-0 pl-1! text-left text-xs font-medium md:bg-transparent",
                 row.colorText,
               )}
             >
@@ -103,7 +103,7 @@ export default function CashRowView({
       })}
 
       <TableRow className="h-10 border-0 [&>td]:py-0.5 [&>td]:align-top">
-        <TableCell className="text-bl pr-2 text-right text-xs font-bold">
+        <TableCell className="text-bl pr-2! text-right text-xs font-bold">
           {withTotal && formatNumber(sectionTotal)}
           {diffRowSection && !withTotal && formatNumber(diff)}
         </TableCell>
@@ -130,7 +130,7 @@ export default function CashRowView({
             <TableCell
               key={dayIndex}
               className={cn(
-                "text-bl w-12.5 px-0.5 text-center text-[11px]",
+                "text-bl px-0! text-center text-[11px]",
                 diffRowSection && "text-rd",
                 isSelected && withTotalByDay && "text-rd font-bold",
               )}
