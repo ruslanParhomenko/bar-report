@@ -29,21 +29,32 @@ export default function CardViewPage({
         ? `${dataCardById.expirationPeriod} ч`
         : "—",
     ],
-    ["Выход", unitLabel(dataCardById?.weight)],
-    ["Порций", portions],
+    [
+      "Выход",
+      `${portions} ${
+        Object.keys(UNIT_LABEL).includes(
+          dataCardById?.weight ? dataCardById.weight : "",
+        )
+          ? UNIT_LABEL[dataCardById?.weight as keyof typeof UNIT_LABEL]
+          : `порций __${dataCardById?.weight}`
+      }`,
+    ],
   ];
+
+  const totalQuantity = rows.reduce((sum, r) => {
+    const coef = Number(r.coefficient) || 1;
+    return sum + Number(r.quantity) * coef;
+  }, 0);
 
   return (
     <section className="bg-background text-foreground mx-auto flex h-full w-[210mm] max-w-full flex-col px-[10mm] py-0.5 shadow-xl">
       <header>
-        <h1 className="text-2xl leading-tight font-bold capitalize">
+        <h1 className="my-6 text-2xl leading-tight font-bold capitalize">
           {dataCardById?.name || "Без названия"}
         </h1>
       </header>
 
-      <Separator className="bg-foreground my-2" />
-
-      <dl className="grid grid-cols-4 overflow-hidden rounded-lg border p-2 text-sm">
+      <dl className="grid grid-cols-3 overflow-hidden rounded-lg border p-2 text-sm">
         {params.map(([label, value], i) => (
           <div
             key={label}
@@ -60,14 +71,33 @@ export default function CardViewPage({
       <div className="mt-4 overflow-auto rounded-lg border">
         <Table className="text-[12px]">
           <TableHeader>
+            <TableRow>
+              <TableHead colSpan={4} className="text-center"></TableHead>
+              <TableHead colSpan={2} className="pr-2 text-center">
+                Brutto
+              </TableHead>
+            </TableRow>
             <TableRow className="bg-muted/60 hover:bg-muted/60">
               <TableHead className="w-8 text-center">№</TableHead>
               <TableHead className="w-16">Код</TableHead>
-              <TableHead>Ингредиент</TableHead>
               <TableHead className="w-12 text-center">Ед.</TableHead>
-              <TableHead className="w-14 text-right">Коэфф.</TableHead>
-              <TableHead className="w-24 text-right">Всего</TableHead>
-              <TableHead className="w-24 text-right">На 1 порцию</TableHead>
+              <TableHead>Ингредиент</TableHead>
+              <TableHead className="w-24 pr-2 text-right">
+                {dataCardById.portion}
+                {Object.keys(UNIT_LABEL).includes(
+                  dataCardById?.weight ? dataCardById.weight : "",
+                )
+                  ? UNIT_LABEL[dataCardById?.weight as keyof typeof UNIT_LABEL]
+                  : " порций"}
+              </TableHead>
+              <TableHead className="w-24 pr-2 text-right">
+                1
+                {Object.keys(UNIT_LABEL).includes(
+                  dataCardById?.weight ? dataCardById.weight : "",
+                )
+                  ? UNIT_LABEL[dataCardById?.weight as keyof typeof UNIT_LABEL]
+                  : " порций"}
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -85,15 +115,13 @@ export default function CardViewPage({
                   <TableCell className="text-muted-foreground font-mono text-[11px]">
                     {r.nameId}
                   </TableCell>
-                  <TableCell className="font-medium capitalize">
-                    {r.name}
-                  </TableCell>
                   <TableCell className="text-center">
                     {unitLabel(r.unit)}
                   </TableCell>
-                  <TableCell className="text-right tabular-nums">
-                    {coef}
+                  <TableCell className="font-medium capitalize">
+                    {r.name}
                   </TableCell>
+
                   <TableCell className="text-right font-semibold tabular-nums">
                     {fmt(total)}
                   </TableCell>
@@ -110,6 +138,19 @@ export default function CardViewPage({
                   className="text-muted-foreground py-8 text-center"
                 >
                   Нет ингредиентов
+                </TableCell>
+              </TableRow>
+            )}
+            {rows.length > 0 && (
+              <TableRow className="bg-muted/60 font-bold [&>td]:py-3">
+                <TableCell colSpan={4} className="text-right">
+                  ИТОГО:
+                </TableCell>
+                <TableCell className="pr-2 text-right tabular-nums">
+                  {fmt(totalQuantity)}
+                </TableCell>
+                <TableCell className="pr-2 text-right tabular-nums">
+                  {fmt(totalQuantity / portions)}
                 </TableCell>
               </TableRow>
             )}
