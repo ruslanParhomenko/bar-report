@@ -6,7 +6,7 @@ import {
   FormItem,
   FormMessage,
 } from "@/components/ui/form";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 
 import { cn } from "@/lib/utils";
@@ -70,6 +70,16 @@ function SelectFieldWithSearch({
     return options.filter((item) => item.label.toLowerCase().includes(query));
   }, [search, options]);
 
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (open) {
+      requestAnimationFrame(() => {
+        inputRef.current?.focus();
+      });
+    }
+  }, [open]);
+
   return (
     <Controller
       control={control}
@@ -109,6 +119,7 @@ function SelectFieldWithSearch({
                     <PopoverContent className="w-full p-0">
                       <Command>
                         <CommandInput
+                          ref={inputRef}
                           placeholder="Search..."
                           className="h-9"
                           value={search}

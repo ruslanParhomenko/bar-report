@@ -27,7 +27,7 @@ export default function useCardForm({
     z.output<typeof calculationCardSchema>
   >({
     resolver: zodResolver(calculationCardSchema),
-    defaultValues: calculationCardDefaultValues,
+    defaultValues: dataCardById ?? calculationCardDefaultValues,
     mode: "onBlur",
   });
 
@@ -68,16 +68,8 @@ export default function useCardForm({
   };
 
   useEffect(() => {
-    if (dataCardById) {
-      form.reset({
-        ...dataCardById,
-        recipe: dataCardById.recipe,
-      });
-      recipeArray.replace(dataCardById.recipe);
-    } else {
-      form.reset(calculationCardDefaultValues);
-    }
-  }, [dataCardById]);
+    form.reset(dataCardById ?? calculationCardDefaultValues);
+  }, [dataCardById?.id]);
   return {
     form,
     recipeArray,

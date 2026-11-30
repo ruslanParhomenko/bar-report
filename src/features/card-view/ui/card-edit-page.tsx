@@ -1,7 +1,7 @@
 "use client";
 
 import { PlusIcon, Trash2Icon } from "lucide-react";
-import { useMemo } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 import { UseFormReturn, useWatch } from "react-hook-form";
 
 import { Label } from "@/components/ui/label";
@@ -72,6 +72,7 @@ export default function CardEditPage({
     const values = recipe.map((r) => {
       const weight = Number(r.quantity || 0);
       const coefficient = Number(productCoef.get(r?.nameId || "") || 1);
+      const unit = r.unit || "";
 
       const neto = weight * coefficient;
       const bruto2 = weight * +portion;
@@ -82,7 +83,7 @@ export default function CardEditPage({
       totalBruto_2 += bruto2;
       totalNeto_2 += neto2;
 
-      return { neto, bruto2, neto2, coefficient };
+      return { neto, bruto2, neto2, coefficient, unit };
     });
 
     return {
@@ -106,21 +107,48 @@ export default function CardEditPage({
     ["Выход", "weight", "text"],
   ];
 
-  console.log(form.getValues("category"));
+  const handleAddRow = useCallback(() => {
+    const idx = recipeArray.fields.length;
+
+    recipeArray.append({
+      nameId: "",
+      name: "",
+      unit: "",
+      quantity: "",
+      coefficient: "1",
+    });
+
+    requestAnimationFrame(() => {
+      form.setFocus(`recipe.${idx}.nameId`);
+    });
+  }, [recipeArray, form]);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Insert" || (e.ctrlKey && e.key === "Enter")) {
+        e.preventDefault();
+        handleAddRow();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [handleAddRow]);
 
   return (
     <FormWrapper
       form={form as unknown as UseFormReturn<CalculationCardType>}
       onSubmit={onSubmit}
     >
-      <div className="flex h-[88dvh] flex-col p-2 print:p-8">
-        <dl className="grid grid-cols-5 overflow-hidden rounded-lg border p-2 text-sm">
+      <div className="flex h-[92dvh] flex-col p-2">
+        <dl className="grid grid-cols-5 overflow-hidden p-2 text-sm">
           {params.map(([label, value, type], i) => (
             <div
               key={label}
-              className={`flex w-full flex-col items-center justify-between gap-2 px-2 pt-1 pb-4 ${
-                i > 0 ? "border-l" : ""
-              }`}
+              className="flex w-full flex-col items-center justify-between gap-2"
             >
               <dt className="text-muted-foreground text-xs">{label}</dt>
               {type === "text" ? (
@@ -139,7 +167,7 @@ export default function CardEditPage({
           ))}
         </dl>
 
-        <div className="mt-8 flex-1">
+        <div className="mt-4 flex-1">
           <Table className="table-auto md:table-fixed">
             <TableHeader>
               <TableRow>
@@ -190,15 +218,18 @@ export default function CardEditPage({
 
             <TableBody>
               {recipeArray.fields.map((field, idx) => {
-                const { neto, bruto2, neto2, coefficient } =
+                const { neto, bruto2, neto2, coefficient, unit } =
                   computedValues.values[idx] || {};
 
                 const isLast = idx === recipeArray.fields.length - 1;
                 const isOnlyOne = recipeArray.fields.length === 1;
 
                 return (
-                  <TableRow key={field.id} className="[&>td]:py-0.5">
-                    <TableCell className="border-r px-1 text-start text-xs">
+                  <TableRow
+                    key={field.id}
+                    className="[&>td]:py-0 [&>td]:text-xs"
+                  >
+                    <TableCell className="border-r px-1 text-start">
                       {idx + 1}
                     </TableCell>
 
@@ -220,16 +251,11 @@ export default function CardEditPage({
                             product?.unit ?? "",
                           );
                         }}
-                        className="h-7 min-w-16 border-0 p-0 text-xs md:p-2 md:text-sm"
+                        className="h-7 min-w-16 border-0 p-0 text-xs md:p-2"
                       />
                     </TableCell>
 
-                    <TableCell className="border-x">
-                      <input
-                        {...form.register(`recipe.${idx}.unit`)}
-                        className="h-7 w-full text-center text-xs"
-                      />
-                    </TableCell>
+                    <TableCell className="border-x">{unit}</TableCell>
                     <TableCell className="border-x">{coefficient}</TableCell>
 
                     <TableCell className="border-x md:hidden">
@@ -277,15 +303,7 @@ export default function CardEditPage({
                         {isLast && (
                           <PlusIcon
                             className="size-3 cursor-pointer text-green-700"
-                            onClick={() =>
-                              recipeArray.append({
-                                nameId: "",
-                                name: "",
-                                unit: "",
-                                quantity: "",
-                                coefficient: "1",
-                              })
-                            }
+                            onClick={handleAddRow}
                           />
                         )}
                       </div>
