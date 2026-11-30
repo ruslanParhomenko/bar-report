@@ -15,8 +15,10 @@ const fmt = (n: number) => (Number.isFinite(n) ? n.toFixed(4) : "—");
 
 export default function CardViewPage({
   dataCardById,
+  coefficients,
 }: {
   dataCardById: CalculationCardType;
+  coefficients: Map<string, string>;
 }) {
   const rows = dataCardById?.recipe;
   const portions = Number(dataCardById?.portion) || 1;
@@ -41,8 +43,12 @@ export default function CardViewPage({
     ],
   ];
 
-  const totalQuantity = rows.reduce((sum, r) => {
-    const coef = Number(r.coefficient) || 1;
+  const totalBrutto = rows.reduce((sum, r) => {
+    return sum + Number(r.quantity);
+  }, 0);
+
+  const totalNetto = rows.reduce((sum, r) => {
+    const coef = Number(coefficients.get(r.nameId)) || 1;
     return sum + Number(r.quantity) * coef;
   }, 0);
 
@@ -73,8 +79,14 @@ export default function CardViewPage({
           <TableHeader>
             <TableRow>
               <TableHead colSpan={4} className="text-center"></TableHead>
+              <TableHead
+                colSpan={2}
+                className="text-gn border-r pr-2 text-center"
+              >
+                Нетто
+              </TableHead>
               <TableHead colSpan={2} className="pr-2 text-center">
-                Brutto
+                Брутто
               </TableHead>
             </TableRow>
             <TableRow className="bg-muted/60 hover:bg-muted/60">
@@ -82,7 +94,7 @@ export default function CardViewPage({
               <TableHead className="w-16">Код</TableHead>
               <TableHead className="w-12 text-center">Ед.</TableHead>
               <TableHead>Ингредиент</TableHead>
-              <TableHead className="w-24 pr-2 text-right">
+              <TableHead className="text-gn w-24 pr-2 text-center">
                 {dataCardById.portion}
                 {Object.keys(UNIT_LABEL).includes(
                   dataCardById?.weight ? dataCardById.weight : "",
@@ -90,7 +102,23 @@ export default function CardViewPage({
                   ? UNIT_LABEL[dataCardById?.weight as keyof typeof UNIT_LABEL]
                   : " порций"}
               </TableHead>
-              <TableHead className="w-24 pr-2 text-right">
+              <TableHead className="text-gn/60 w-24 border-r pr-2 text-center">
+                1
+                {Object.keys(UNIT_LABEL).includes(
+                  dataCardById?.weight ? dataCardById.weight : "",
+                )
+                  ? UNIT_LABEL[dataCardById?.weight as keyof typeof UNIT_LABEL]
+                  : " порций"}
+              </TableHead>
+              <TableHead className="w-24 pr-2 text-center">
+                {dataCardById.portion}
+                {Object.keys(UNIT_LABEL).includes(
+                  dataCardById?.weight ? dataCardById.weight : "",
+                )
+                  ? UNIT_LABEL[dataCardById?.weight as keyof typeof UNIT_LABEL]
+                  : " порций"}
+              </TableHead>
+              <TableHead className="w-24 pr-2 text-center">
                 1
                 {Object.keys(UNIT_LABEL).includes(
                   dataCardById?.weight ? dataCardById.weight : "",
@@ -102,8 +130,10 @@ export default function CardViewPage({
           </TableHeader>
           <TableBody>
             {rows.map((r, i) => {
-              const coef = Number(r.coefficient) || 1;
-              const total = Number(r.quantity) * coef;
+              const coefficient = Number(coefficients.get(r.nameId)) || 1;
+              const total = Number(r.quantity) * coefficient;
+
+              const totalNetto = total * coefficient;
               return (
                 <TableRow
                   key={`${r.nameId}-${i}`}
@@ -121,11 +151,17 @@ export default function CardViewPage({
                   <TableCell className="font-medium capitalize">
                     {r.name}
                   </TableCell>
+                  <TableCell className="text-gn text-center font-semibold tabular-nums">
+                    {fmt(totalNetto)}
+                  </TableCell>
+                  <TableCell className="text-gn/60 border-r text-center tabular-nums">
+                    {fmt(totalNetto / portions)}
+                  </TableCell>
 
-                  <TableCell className="text-right font-semibold tabular-nums">
+                  <TableCell className="text-center font-semibold tabular-nums">
                     {fmt(total)}
                   </TableCell>
-                  <TableCell className="text-muted-foreground text-right tabular-nums">
+                  <TableCell className="text-muted-foreground text-center tabular-nums">
                     {fmt(total / portions)}
                   </TableCell>
                 </TableRow>
@@ -143,14 +179,21 @@ export default function CardViewPage({
             )}
             {rows.length > 0 && (
               <TableRow className="bg-muted/60 font-bold [&>td]:py-3">
-                <TableCell colSpan={4} className="text-right">
+                <TableCell colSpan={4} className="text-center">
                   ИТОГО:
                 </TableCell>
-                <TableCell className="pr-2 text-right tabular-nums">
-                  {fmt(totalQuantity)}
+                <TableCell className="text-gn pr-2 text-center tabular-nums">
+                  {fmt(totalNetto)}
                 </TableCell>
-                <TableCell className="pr-2 text-right tabular-nums">
-                  {fmt(totalQuantity / portions)}
+                <TableCell className="text-gn/60 border-r pr-2 text-center tabular-nums">
+                  {fmt(totalNetto / portions)}
+                </TableCell>
+
+                <TableCell className="pr-2 text-center tabular-nums">
+                  {fmt(totalBrutto)}
+                </TableCell>
+                <TableCell className="text-muted-foreground pr-2 text-center tabular-nums">
+                  {fmt(totalBrutto / portions)}
                 </TableCell>
               </TableRow>
             )}

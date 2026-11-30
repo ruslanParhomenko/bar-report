@@ -1,1 +1,1 @@
-export { default as CardViewPage } from "./ui/card-view-page";
+export { default as CardPage } from "./card-page";

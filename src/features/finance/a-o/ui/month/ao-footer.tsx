@@ -1,5 +1,23 @@
 import { TableCell, TableFooter, TableRow } from "@/components/ui/table";
+import { useMonthDays } from "@/hooks/use-month-days";
 import { cn } from "@/lib/utils";
+
+function Item({
+  label,
+  value,
+  className,
+}: {
+  label: string;
+  value: string | number;
+  className?: string;
+}) {
+  return (
+    <div className={cn("flex items-center gap-2", className)}>
+      <span className="font-bold">{label}:</span>
+      <span className="ml-4 h-7 px-2 py-1.5 text-xs">{value}</span>
+    </div>
+  );
+}
 
 export default function AoFooterTable({
   moda,
@@ -18,87 +36,39 @@ export default function AoFooterTable({
   barAo: string;
   cashAo: string;
 }) {
+  const total = (
+    Number(bar) +
+    Number(nori) +
+    Number(noriAo) +
+    Number(barAo) -
+    Number(cashAo)
+  ).toFixed(2);
+  const { monthDays } = useMonthDays();
+
+  const diffAo = (Number(barAo) + Number(noriAo) - Number(cashAo)).toFixed(2);
   return (
     <TableFooter>
-      <TableRow className="h-12">
-        <TableCell colSpan={3}>
-          moda-diff:
-          <span
-            className={cn(
-              "pl-2 text-xs font-bold",
-              Number(moda) < 0 ? "text-red-600" : "",
-            )}
-          >
-            {moda}
-          </span>
-        </TableCell>
-        <TableCell colSpan={4}>
-          nbm-diff:
-          <span
-            className={cn(
-              "pl-2 text-xs font-bold",
-              Number(nbm) < 0 ? "text-red-600" : "",
-            )}
-          >
-            {nbm}
-          </span>
-        </TableCell>
-        <TableCell colSpan={4}>
-          nori:
-          <span
-            className={cn(
-              "pl-2 text-xs font-bold",
-              Number(nori) < 0 ? "text-red-600" : "text-green-600",
-            )}
-          >
-            {nori}
-          </span>
-        </TableCell>
-        <TableCell colSpan={4}>
-          bar:
-          <span
-            className={cn(
-              "pl-2 text-xs font-bold",
-              Number(bar) < 0 ? "text-red-600" : "text-green-600",
-            )}
-          >
-            {bar}
-          </span>
-        </TableCell>
+      <TableRow className="h-16">
+        <TableCell colSpan={monthDays.length}>
+          <div className="text-gn flex items-center justify-center gap-4">
+            <Item label="moda-diff" value={moda} className="text-red-500" />
 
-        <TableCell colSpan={4}>
-          nori-ao:
-          <span
-            className={cn(
-              "pl-2 text-xs font-bold",
-              Number(noriAo) < 0 ? "text-red-600" : "text-green-600",
-            )}
-          >
-            {noriAo}
-          </span>
-        </TableCell>
-        <TableCell colSpan={4}>
-          bar-ao:
-          <span
-            className={cn(
-              "pl-2 text-xs font-bold",
-              Number(barAo) < 0 ? "text-red-600" : "text-green-600",
-            )}
-          >
-            {barAo}
-          </span>
-        </TableCell>
+            <Item label="nbm-diff" value={nbm} className="text-red-500" />
 
-        <TableCell colSpan={4}>
-          total:
-          <span
-            className={cn(
-              "pl-2 text-xs font-bold",
-              Number(bar) < 0 ? "text-red-600" : "text-bl",
-            )}
-          >
-            {+bar + +nori + +noriAo + +barAo - +cashAo}
-          </span>
+            <Item label="nori" value={nori} />
+
+            <Item label="bar" value={bar} />
+
+            <Item label="nori-ao" value={noriAo} />
+
+            <Item label="bar-ao" value={barAo} />
+
+            <Item label="cash-ao" value={cashAo} />
+
+            <Item label="total" value={total} />
+
+            <Item label="diff-ao" value={diffAo} className="text-red-500" />
+          </div>
         </TableCell>
       </TableRow>
     </TableFooter>

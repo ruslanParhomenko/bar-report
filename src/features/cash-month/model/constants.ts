@@ -27,6 +27,12 @@ export const ROW_CASH_DATA = [
     section: "1c",
   },
   {
+    key: "diffBuffet",
+    label: "diff-buffet",
+    colorText: " text-gr/50",
+    section: "1c",
+  },
+  {
     key: "cash",
     label: "cash",
     colorText: " text-gn",
