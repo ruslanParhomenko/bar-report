@@ -39,3 +39,4 @@ export const CHART_AO_ROUTE = "chart-ao";
 export const NEWS_MAIN_ROUTE = "news";
 export const TECH_CARD_MAIN_ROUTE = "tech-card";
 export const CARD_VIEW_MAIN_ROUTE = "card-view";
+export const CARD_EDIT_MAIN_ROUTE = "card-edit";

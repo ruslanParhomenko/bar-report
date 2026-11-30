@@ -13,7 +13,10 @@ export async function _getCardById(
 
   if (!snapshot.exists) return null;
 
-  return snapshot.data() as CalculationCardType;
+  return {
+    ...snapshot.data(),
+    id: snapshot.id,
+  } as CalculationCardType;
 }
 
 export const getCardById = unstable_cache(_getCardById, [actionTag], {

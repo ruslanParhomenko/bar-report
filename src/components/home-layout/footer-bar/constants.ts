@@ -4,6 +4,7 @@ import {
   ALGORITHM_MAIN_ROUTE,
   AO_REPORT_MAIN_ROUTE,
   ARCHIVE_MAIN_ROUTE,
+  CARD_EDIT_MAIN_ROUTE,
   CARD_VIEW_MAIN_ROUTE,
   CASH_MAIN_ROUTE,
   CHART_AO_ROUTE,
@@ -29,6 +30,7 @@ import {
   SCHEDULE_MAIN_ROUTE,
   SETTING_MAIN_ROUTE,
   STOP_LIST_MAIN_ROUTE,
+  TECH_CARD_MAIN_ROUTE,
   TIPS_ADD_TREE_MAIN_ROUTE,
   TIPS_MAIN_ROUTE,
   TTN_MAIN_ROUTE,
@@ -72,5 +74,8 @@ export const ACTION_ITEM_BY_ROUTE = {
   [CHART_TTN_ROUTE]: ["print"],
   [CHART_AO_ROUTE]: ["print"],
   [TIPS_ADD_TREE_MAIN_ROUTE]: ["print", "exit"],
+
+  [TECH_CARD_MAIN_ROUTE]: ["print", "create"],
   [CARD_VIEW_MAIN_ROUTE]: ["print-portrait", "exit", "edit"],
+  [CARD_EDIT_MAIN_ROUTE]: ["exit", "save"],
 } as const;

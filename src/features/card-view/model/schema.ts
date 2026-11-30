@@ -4,11 +4,11 @@ export const recipeItemSchema = z.object({
   name: z.string().default(""),
   quantity: z
     .string()
-    .regex(/^\d+(\.\d+)?$/, "Количество должно содержать только цифры и точку")
+    .regex(/^\d+(\.\d+)?$/, "только цифры и точку")
     .default("0"),
   coefficient: z
     .string()
-    .regex(/^\d+(\.\d+)?$/, "Коэффициент должен содержать только цифры и точку")
+    .regex(/^\d+(\.\d+)?$/, "только цифры и точку")
     .default("1"),
   unit: z.string().default(""),
   nameId: z.string().default(""),
@@ -25,11 +25,7 @@ export const recipeItemDefaultValues = {
 
 export const calculationCardSchema = z.object({
   portion: z.string().optional().default("1"),
-  id: z
-    .string()
-    .regex(/^\d+$/, "CardId должен содержать только цифры")
-    .optional()
-    .default(""),
+  id: z.string().regex(/^\d+$/, "только цифры").optional().default(""),
 
   name: z.string().optional().default(""),
   unit: z.string().optional().default(""),
@@ -37,10 +33,7 @@ export const calculationCardSchema = z.object({
 
   weight: z
     .string()
-    .regex(
-      /^(kg|\d+(\/\d+)*)$/,
-      'Вес должен содержать только цифры, формат 1/2 или значение "kg"',
-    )
+    .regex(/^(kg|\d+(\/\d+)*)$/, 'формат 1/2 или значение "kg"')
     .optional()
     .default(""),
 

@@ -38,7 +38,7 @@ function TextInput({
         return (
           <FormItem
             className={cn(
-              "grid gap-2 pb-2",
+              "relative grid gap-2 pb-2",
               orientation === "vertical"
                 ? "grid-cols-1 justify-items-start"
                 : "grid-cols-2 justify-items-start",
@@ -56,7 +56,7 @@ function TextInput({
               />
             </FormControl>
 
-            <FormMessage />
+            <FormMessage className="absolute -bottom-2 text-[10px]" />
           </FormItem>
         );
       }}

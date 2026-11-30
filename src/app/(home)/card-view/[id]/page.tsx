@@ -20,6 +20,10 @@ export default async function Page({
   if (!dataCardById) return null;
 
   return (
-    <CardPage dataCardById={dataCardById} coefficients={coefficientsMap} />
+    <CardPage
+      dataCardById={dataCardById}
+      coefficients={coefficientsMap}
+      id={id}
+    />
   );
 }

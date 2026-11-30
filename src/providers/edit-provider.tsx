@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  CARD_EDIT_MAIN_ROUTE,
   CREATE_EMPLOYEE_MAIN_ROUTE,
   CREATE_USER_MAIN_ROUTE,
   PENALTY_UPDATE_MAIN_ROUTE,
@@ -19,6 +20,7 @@ const EDIT_PATHS = new Set([
   CREATE_EMPLOYEE_MAIN_ROUTE,
   CREATE_USER_MAIN_ROUTE,
   PENALTY_UPDATE_MAIN_ROUTE,
+  CARD_EDIT_MAIN_ROUTE,
 ]);
 
 const EditContext = createContext<EditContextType | null>(null);

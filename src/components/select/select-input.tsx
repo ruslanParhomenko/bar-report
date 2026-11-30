@@ -68,7 +68,9 @@ export default function SelectInput({
               value && "border-0 font-bold shadow-none",
             )}
           >
-            <SelectValue placeholder={placeHolder} />
+            <SelectValue placeholder={placeHolder}>
+              {options.find((o) => o.value === value)?.label}
+            </SelectValue>{" "}
           </SelectTrigger>
         </FormControl>
 

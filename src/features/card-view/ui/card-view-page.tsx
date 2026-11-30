@@ -1,3 +1,4 @@
+"use client";
 import { Separator } from "@/components/ui/separator";
 import {
   Table,
@@ -9,6 +10,9 @@ import {
 } from "@/components/ui/table";
 import { UNIT_LABEL } from "@/features/card-view/model/constants";
 import { CalculationCardType } from "@/features/tech-card/model/type";
+import { useEdit } from "@/providers/edit-provider";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 const unitLabel = (u?: string) => (u ? (UNIT_LABEL[u] ?? u) : "—");
 const fmt = (n: number) => (Number.isFinite(n) ? n.toFixed(4) : "—");
@@ -16,10 +20,17 @@ const fmt = (n: number) => (Number.isFinite(n) ? n.toFixed(4) : "—");
 export default function CardViewPage({
   dataCardById,
   coefficients,
+  id,
 }: {
   dataCardById: CalculationCardType;
   coefficients: Map<string, string>;
+  id: string;
 }) {
+  const { isEdit } = useEdit();
+  const router = useRouter();
+
+  console.log("dataCardById", dataCardById);
+
   const rows = dataCardById?.recipe;
   const portions = Number(dataCardById?.portion) || 1;
 
@@ -51,6 +62,16 @@ export default function CardViewPage({
     const coef = Number(coefficients.get(r.nameId)) || 1;
     return sum + Number(r.quantity) * coef;
   }, 0);
+
+  const handleEdit = (idCard: string) => {
+    router.push(`/card-edit/${idCard}`);
+  };
+
+  useEffect(() => {
+    if (isEdit && id) {
+      handleEdit(id);
+    }
+  }, [isEdit, id]);
 
   return (
     <section className="bg-background text-foreground mx-auto flex h-full w-[210mm] max-w-full flex-col px-[10mm] py-0.5 shadow-xl">

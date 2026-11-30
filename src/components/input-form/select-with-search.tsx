@@ -28,12 +28,18 @@ import {
 } from "@/components/ui/command";
 import { useTheme } from "next-themes";
 
+type Option = {
+  value: string;
+  label: string;
+};
+
 type Props = {
   fieldName: string;
   placeHolder?: string;
-  data: string[];
+  data: string[] | Option[];
   disabled?: boolean;
   className?: string;
+  onValueChange?: (value: string) => void;
 };
 
 function SelectFieldWithSearch({
@@ -42,93 +48,114 @@ function SelectFieldWithSearch({
   data,
   disabled,
   className,
+  onValueChange,
 }: Props) {
   const { theme } = useTheme();
   const { control } = useFormContext();
+
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
 
+  const options = useMemo<Option[]>(
+    () =>
+      data.map((item) =>
+        typeof item === "string" ? { value: item, label: item } : item,
+      ),
+    [data],
+  );
+
   const filteredOptions = useMemo(() => {
-    if (!search) return data;
-    return data.filter((item) =>
-      item.toLowerCase().includes(search.toLowerCase()),
-    );
-  }, [search, data]);
+    const query = search.toLowerCase();
+
+    return options.filter((item) => item.label.toLowerCase().includes(query));
+  }, [search, options]);
 
   return (
     <Controller
       control={control}
       name={fieldName}
-      render={({ field }) => (
-        <FormField
-          control={control}
-          name={fieldName}
-          render={() => (
-            <FormItem>
-              <FormControl>
-                <Popover open={open} onOpenChange={setOpen}>
-                  <PopoverTrigger asChild>
-                    <button
-                      type="button"
-                      className={cn(
-                        "flex h-8 w-full items-center justify-between rounded-md border px-2",
-                        field.value
-                          ? "overflow-hidden border-0 text-ellipsis whitespace-nowrap"
-                          : "",
-                        className,
-                        theme === "dark" ? "bg-background border-0" : "",
-                      )}
-                      disabled={disabled}
-                    >
-                      <span className="truncate">
-                        {field.value || placeHolder}
-                      </span>
-                    </button>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-full p-0">
-                    <Command>
-                      <CommandInput
-                        placeholder="Search..."
-                        className="h-9"
-                        value={search}
-                        onValueChange={(val) => setSearch(val)}
+      render={({ field }) => {
+        const selected = options.find(
+          (item) => item.value === String(field.value ?? ""),
+        );
+
+        return (
+          <FormField
+            control={control}
+            name={fieldName}
+            render={() => (
+              <FormItem>
+                <FormControl>
+                  <Popover open={open} onOpenChange={setOpen}>
+                    <PopoverTrigger asChild>
+                      <button
+                        type="button"
+                        className={cn(
+                          "flex h-8 w-full items-center justify-between rounded-md border px-2",
+                          field.value
+                            ? "overflow-hidden border-0 text-ellipsis whitespace-nowrap"
+                            : "",
+                          className,
+                          theme === "dark" ? "bg-background border-0" : "",
+                        )}
                         disabled={disabled}
-                      />
-                      <CommandList>
-                        <CommandEmpty>No results found.</CommandEmpty>
-                        <CommandGroup>
-                          {filteredOptions.map((item) => (
-                            <CommandItem
-                              key={item}
-                              value={item}
-                              onSelect={(val) => {
-                                field.onChange(val);
-                                setOpen(false);
-                                setSearch(val);
-                              }}
-                            >
-                              {item}
-                              <Check
-                                className={cn(
-                                  "ml-auto",
-                                  field.value === item
-                                    ? "opacity-100"
-                                    : "opacity-0",
-                                )}
-                              />
-                            </CommandItem>
-                          ))}
-                        </CommandGroup>
-                      </CommandList>
-                    </Command>
-                  </PopoverContent>
-                </Popover>
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-      )}
+                      >
+                        <span className="truncate">
+                          {selected?.label || placeHolder}
+                        </span>
+                      </button>
+                    </PopoverTrigger>
+
+                    <PopoverContent className="w-full p-0">
+                      <Command>
+                        <CommandInput
+                          placeholder="Search..."
+                          className="h-9"
+                          value={search}
+                          onValueChange={setSearch}
+                          disabled={disabled}
+                        />
+
+                        <CommandList>
+                          <CommandEmpty>No results found.</CommandEmpty>
+
+                          <CommandGroup>
+                            {filteredOptions.map((item) => (
+                              <CommandItem
+                                key={item.value}
+                                value={item.label}
+                                onSelect={() => {
+                                  field.onChange(item.value);
+                                  onValueChange?.(item.value);
+                                  setOpen(false);
+                                  setSearch(item.label);
+                                }}
+                              >
+                                {item.label}
+
+                                <Check
+                                  className={cn(
+                                    "ml-auto",
+                                    field.value === item.value
+                                      ? "opacity-100"
+                                      : "opacity-0",
+                                  )}
+                                />
+                              </CommandItem>
+                            ))}
+                          </CommandGroup>
+                        </CommandList>
+                      </Command>
+                    </PopoverContent>
+                  </Popover>
+                </FormControl>
+
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        );
+      }}
     />
   );
 }
