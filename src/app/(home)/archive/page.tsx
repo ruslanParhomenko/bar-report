@@ -23,7 +23,7 @@ export default async function Page({
   const isAdmin = user.role === ADMIN;
   const isCCTV = user.role === USER;
 
-  const prevMonths = isCCTV ? 1 : 0;
+  const prevMonths = isCCTV || tab === "penalty" ? 1 : 0;
 
   if (!canViewSchedule(year, month, prevMonths, 0) && !isAdmin) {
     return <InsufficientRights />;
