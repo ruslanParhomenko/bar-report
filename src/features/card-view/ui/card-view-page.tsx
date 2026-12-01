@@ -29,8 +29,6 @@ export default function CardViewPage({
   const { isEdit } = useEdit();
   const router = useRouter();
 
-  console.log("dataCardById", dataCardById);
-
   const rows = dataCardById?.recipe;
   const portions = Number(dataCardById?.portion) || 1;
 

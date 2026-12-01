@@ -20,6 +20,7 @@ import { CalculationCardType } from "@/features/card-view/model/schema";
 import { cn } from "@/lib/utils";
 
 import NumericInput from "@/components/input-controlled/numeric-input";
+import { QuantityInput } from "@/components/input-form/quanty-input";
 import SelectFieldWithSearch from "@/components/input-form/select-with-search";
 import TextInput from "@/components/input-form/text-input";
 import SelectInput from "@/components/select/select-input";
@@ -110,18 +111,28 @@ export default function CardEditPage({
   const handleAddRow = useCallback(() => {
     const idx = recipeArray.fields.length;
 
-    recipeArray.append({
-      nameId: "",
-      name: "",
-      unit: "",
-      quantity: "",
-      coefficient: "1",
-    });
+    recipeArray.append(
+      {
+        nameId: "",
+        name: "",
+        unit: "",
+        quantity: "",
+        coefficient: "1",
+      },
+      { shouldFocus: false },
+    );
 
-    requestAnimationFrame(() => {
-      form.setFocus(`recipe.${idx}.nameId`);
-    });
+    setTimeout(() => form.setFocus(`recipe.${idx}.nameId`), 0);
   }, [recipeArray, form]);
+
+  // фокус при открытии, если данных нет
+
+  useEffect(() => {
+    if (!dataCardById) {
+      setTimeout(() => form.setFocus("recipe.0.nameId"), 0);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -233,7 +244,7 @@ export default function CardEditPage({
                       {idx + 1}
                     </TableCell>
 
-                    <TableCell className="truncate">
+                    <TableCell className="truncate" data-recipe-select={idx}>
                       <SelectFieldWithSearch
                         fieldName={`recipe.${idx}.nameId`}
                         data={productsOptions}
@@ -265,8 +276,8 @@ export default function CardEditPage({
                       />
                     </TableCell>
                     <TableCell className="hidden border-x md:table-cell">
-                      <input
-                        {...form.register(`recipe.${idx}.quantity`)}
+                      <QuantityInput
+                        fieldName={`recipe.${idx}.quantity`}
                         className="h-7 w-full rounded-none border-0 text-center shadow-none"
                       />
                     </TableCell>

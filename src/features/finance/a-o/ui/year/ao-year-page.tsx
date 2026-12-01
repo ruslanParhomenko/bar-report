@@ -6,7 +6,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-import { useMonthDays } from "@/hooks/use-month-days";
 import { cn } from "@/lib/utils";
 import { MONTHS } from "@/utils/get-month-days";
 import React from "react";
@@ -31,10 +30,11 @@ function sumArray(arr: (string | undefined)[] = []) {
 
 export default function AoYearPage({
   dataAoYear,
+  year,
 }: {
   dataAoYear: GetAoData[] | null;
+  year: string;
 }) {
-  const { year } = useMonthDays();
   const monthMap = Object.fromEntries(
     (dataAoYear ?? []).map((d) => [d.id, d.aoData]),
   );

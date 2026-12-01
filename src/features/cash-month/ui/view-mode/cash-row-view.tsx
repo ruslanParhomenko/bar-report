@@ -8,6 +8,13 @@ import { formatNumber } from "@/utils/format-number";
 
 const ROW_GROUP_BY_SECTIONS = Object.groupBy(ROW_CASH_DATA, (i) => i.section);
 
+const HIDDEN_KEY_PRINT = [
+  "cashBarByDay",
+  "cashBarByDayBuffet",
+  "visaTerminalByDay",
+  "visaTerminalByDayBuffet",
+] as const;
+
 export default function CashRowView({
   rowsSection,
   dataCash,
@@ -67,10 +74,15 @@ export default function CashRowView({
           ?.reduce((acc, val) => acc + Number(val || 0), 0)
           .toFixed(2);
 
+        const isHiddenRow = HIDDEN_KEY_PRINT.includes(row.key);
+
         return (
           <TableRow
             key={row.key}
-            className="h-7 border-y [&>td]:px-0.5 [&>td]:py-0 [&>td]:text-xs"
+            className={cn(
+              "h-7 border-y [&>td]:px-0.5 [&>td]:py-0 [&>td]:text-xs",
+              isHiddenRow && "print:hidden",
+            )}
           >
             <TableCell
               className={cn("border-r pr-2! text-right text-xs", row.colorText)}
@@ -79,11 +91,14 @@ export default function CashRowView({
             </TableCell>
             <TableCell
               className={cn(
-                "bg-background sticky left-0 pl-1! text-left text-xs font-medium md:bg-transparent",
+                "bg-background sticky left-0 pl-1! text-left text-xs font-medium md:bg-transparent print:bg-transparent print:text-[10px]",
                 row.colorText,
               )}
             >
-              {row.label}
+              <span className="print:hidden">{row.label}</span>
+              <span className="hidden print:inline">
+                {row.label.slice(0, 11)}
+              </span>
             </TableCell>
 
             {monthDays.map((_, dayIndex) => {
@@ -94,7 +109,14 @@ export default function CashRowView({
                   key={dayIndex}
                   className={cn("border-x text-center text-xs", row.colorText)}
                 >
-                  {formatNumber(valueByDay)}
+                  <span className="print:hidden">
+                    {formatNumber(valueByDay)}
+                  </span>
+                  <span className="hidden print:inline">
+                    {Math.round(Number(valueByDay)) !== 0
+                      ? Math.round(Number(valueByDay))
+                      : ""}
+                  </span>
                 </TableCell>
               );
             })}
@@ -130,7 +152,7 @@ export default function CashRowView({
             <TableCell
               key={dayIndex}
               className={cn(
-                "text-bl px-0! text-center text-[11px]",
+                "text-bl px-0! text-center text-[11px] print:hidden",
                 diffRowSection && "text-rd",
                 isSelected && withTotalByDay && "text-rd font-bold",
               )}

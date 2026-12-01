@@ -47,7 +47,7 @@ export default function AoFooterTable({
 
   const diffAo = (Number(barAo) + Number(noriAo) - Number(cashAo)).toFixed(2);
   return (
-    <TableFooter>
+    <TableFooter className="print:hidden">
       <TableRow className="h-16">
         <TableCell colSpan={monthDays.length}>
           <div className="text-gn flex items-center justify-center gap-4">

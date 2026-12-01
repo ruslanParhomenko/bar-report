@@ -8,6 +8,7 @@ import {
 } from "@/features/card-view/model/schema";
 import { useEdit } from "@/providers/edit-provider";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { SubmitHandler, useFieldArray, useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -18,6 +19,7 @@ export default function useCardForm({
 }: {
   dataCardById?: CalculationCardType;
 }) {
+  const router = useRouter();
   const idCard = dataCardById?.id?.toString();
   const { setIsEdit } = useEdit();
 
@@ -65,6 +67,7 @@ export default function useCardForm({
       toast.error("Ошибка сохранения продукта");
     }
     setIsEdit(false);
+    router.back();
   };
 
   useEffect(() => {

@@ -14,15 +14,14 @@ export default function AoHeaderTable({
   return (
     <TableHeader>
       <TableRow>
-        <TableCell className="w-22"></TableCell>
+        <TableCell />
 
-        <TableCell className="w-26">{month?.toUpperCase()}</TableCell>
+        <TableCell>{month}</TableCell>
 
         <MonthDaysCells
           selectedDay={selectedDay}
           setSelectedDay={setSelectedDay}
           monthDays={monthDays}
-          className="w-12"
         />
       </TableRow>
     </TableHeader>

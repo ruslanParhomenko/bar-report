@@ -93,12 +93,13 @@ function SelectFieldWithSearch({
           <FormField
             control={control}
             name={fieldName}
-            render={() => (
+            render={({ field }) => (
               <FormItem>
                 <FormControl>
                   <Popover open={open} onOpenChange={setOpen}>
                     <PopoverTrigger asChild>
                       <button
+                        ref={field.ref}
                         type="button"
                         className={cn(
                           "flex h-8 w-full items-center justify-between rounded-md border px-2",

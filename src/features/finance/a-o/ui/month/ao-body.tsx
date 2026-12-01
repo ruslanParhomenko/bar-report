@@ -26,7 +26,7 @@ export default function AoBodyTable({
   isEdit: boolean;
   fieldName: string;
 }) {
-  const { control, register } = useFormContext();
+  const { control, register, watch } = useFormContext();
 
   const value = useWatch({
     control: control,
@@ -57,16 +57,24 @@ export default function AoBodyTable({
                 .toFixed(2)
             : undefined;
 
+        const classHidden = row.type === "text" ? "print:hidden" : "";
+
         return (
-          <TableRow key={String(row.key)} className="border-y">
+          <TableRow
+            key={String(row.key)}
+            className={cn("border-y", classHidden)}
+          >
             <TableCell
-              className={cn("border-r pr-2 text-right text-xs", row.colorText)}
+              className={cn(
+                "border-r pr-2 text-right text-xs print:px-0.5",
+                row.colorText,
+              )}
             >
               {total}
             </TableCell>
             <TableCell
               className={cn(
-                "text-md bg-background sticky left-0 p-0 px-2 text-left font-medium md:bg-transparent",
+                "text-md bg-background sticky left-0 p-0 px-2 text-left font-medium md:bg-transparent print:w-auto print:bg-transparent print:px-1 print:text-[11px]",
                 row.colorText,
               )}
             >
@@ -86,12 +94,26 @@ export default function AoBodyTable({
                       `${fieldName}.${String(row.key)}.${dayIndex}` as const,
                     )}
                     className={cn(
-                      "h-7 w-16 border-0 px-0 text-center text-xs md:w-full",
+                      "h-7 w-16 border-0 px-0 text-center text-xs md:w-full print:hidden",
                       row.colorText,
                       isSelected && "text-rd font-bold",
                     )}
                     onKeyDown={handleMultiTableNavigation}
                   />
+
+                  <span className="hidden text-center text-xs print:block print:px-0.5">
+                    {Number(
+                      watch(`${fieldName}.${String(row.key)}.${dayIndex}`),
+                    )
+                      ? Math.round(
+                          Number(
+                            watch(
+                              `${fieldName}.${String(row.key)}.${dayIndex}`,
+                            ),
+                          ),
+                        )
+                      : ""}
+                  </span>
                 </TableCell>
               );
             })}
@@ -105,7 +127,7 @@ export default function AoBodyTable({
         <TableCell />
         {totalByDay.map((t, i) => (
           <TableCell key={i} className="text-center text-xs">
-            {t > 0 ? t.toFixed(0) : ""}
+            <span className="print:hidden">{t > 0 ? t.toFixed(0) : ""}</span>
           </TableCell>
         ))}
       </TableRow>

@@ -23,13 +23,13 @@ import AoFooterTable from "./ao-footer";
 import AoHeaderTable from "./ao-header";
 
 export default function AoMonthPage({
-  dataAoYear,
+  dataAoMonth,
 }: {
-  dataAoYear: GetAoData[] | null;
+  dataAoMonth: GetAoData | null;
 }) {
   const { monthDays, month, year } = useMonthDays();
 
-  const dataAo = dataAoYear?.find((ao) => ao.id === month) || null;
+  const dataAo = dataAoMonth;
 
   const todayDay = new Date().getDate();
   const [selectedDay, setSelectedDay] = useState<number>(todayDay);
@@ -64,10 +64,19 @@ export default function AoMonthPage({
         ROWS_PURCHASE_MODA.map((row) => [row.key, makeArray()]),
       ),
       ...Object.fromEntries(
+        ROWS_ADVANCE_CASH.map((row) => [row.key, makeArray()]),
+      ),
+      ...Object.fromEntries(
         ROWS_PURCHASE_NMB.map((row) => [row.key, makeArray()]),
       ),
     };
-  }, [monthDays.length, ROWS_ADVANCE, ROWS_PURCHASE_MODA, ROWS_PURCHASE_NMB]);
+  }, [
+    monthDays.length,
+    ROWS_ADVANCE,
+    ROWS_PURCHASE_MODA,
+    ROWS_ADVANCE_CASH,
+    ROWS_PURCHASE_NMB,
+  ]);
 
   useEffect(() => {
     if (dataAo) {
@@ -112,7 +121,7 @@ export default function AoMonthPage({
 
   return (
     <FormWrapper form={form} onSubmit={onSubmit}>
-      <Table className="mt-4">
+      <Table className="mt-4 table-auto">
         <AoHeaderTable
           selectedDay={selectedDay}
           setSelectedDay={setSelectedDay}
