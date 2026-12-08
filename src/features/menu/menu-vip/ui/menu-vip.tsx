@@ -114,7 +114,7 @@ export default function MenuVipPage({ data }: { data: DataMenu | null }) {
       />
 
       <div className="no-print flex justify-center gap-4 pb-1">
-        {["ru", "en", "he", "tr"].map((lang) => (
+        {["ro", "ru", "en", "he", "tr"].map((lang) => (
           <button
             key={lang}
             onClick={() => setCurrentLang(lang as CurrentLang)}
