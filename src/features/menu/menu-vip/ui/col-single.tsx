@@ -1,12 +1,14 @@
-import { LocalTranslateFn, MenuColumn } from "../model/types";
-import { Section } from "./meniu-section";
+import { CurrentLang, LocalTranslateFn, MenuColumn } from "../model/types";
+import { Section } from "./menu-section";
 
 export function ColSingle({
   col,
   t,
+  currentLang,
 }: {
   col: MenuColumn;
   t: LocalTranslateFn;
+  currentLang: CurrentLang;
 }) {
   return (
     <div className="pb-3 md:h-full md:px-1">
@@ -18,7 +20,12 @@ export function ColSingle({
       </h2>
 
       {col.sections?.map((sec) => (
-        <Section key={sec.id} section={sec} t={t} />
+        <Section
+          key={sec.id}
+          section={sec}
+          t={t}
+          currentLang={currentLang ?? "ru"}
+        />
       ))}
     </div>
   );

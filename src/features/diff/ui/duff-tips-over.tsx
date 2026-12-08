@@ -142,8 +142,8 @@ export default function DiffTipsOver({
     <Table className="mt-8 table-auto">
       <TableHeader>
         <TableRow>
-          <TableHead />
-          <TableHead className="bg-background sticky left-0 z-10 truncate pr-1 pl-2 text-xs">
+          <TableHead className="w-6" />
+          <TableHead className="bg-background sticky left-0 z-10 w-16 truncate pr-1 pl-2 text-xs">
             schedule - tips
           </TableHead>
 

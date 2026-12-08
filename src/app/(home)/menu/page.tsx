@@ -47,7 +47,7 @@ export default async function Page({
   }
 
   if (tab === "menu-vip") {
-    const [dataMenuVip] = await Promise.all([getDataMenu()]);
+    const dataMenuVip = await getDataMenu();
     return <MenuVipPage data={dataMenuVip} />;
   }
 

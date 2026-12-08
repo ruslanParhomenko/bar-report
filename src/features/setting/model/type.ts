@@ -42,6 +42,11 @@ export type DataPriceList = {
 
 export type MenuItem = {
   name: string;
+  nameRu: string;
+  nameEn: string;
+  nameRo: string;
+  nameTr: string;
+  nameHe: string;
   weight: string;
   price: number | null;
   label?: string;

@@ -1,12 +1,14 @@
-import { LocalTranslateFn, MenuSection } from "../model/types";
+import { CurrentLang, LocalTranslateFn, MenuSection } from "../model/types";
 import { Row } from "./menu-row";
 
 export function Section({
   section,
   t,
+  currentLang,
 }: {
   section: MenuSection;
   t: LocalTranslateFn;
+  currentLang: CurrentLang;
 }) {
   return (
     <div className="my-2 print:my-3">
@@ -15,7 +17,7 @@ export function Section({
       </h3>
 
       {section.items?.map((item, i) => (
-        <Row key={i} item={item} t={t} />
+        <Row key={i} item={item} t={t} currentLang={currentLang} />
       ))}
 
       {section.subgroups?.map((sg, i) => (
@@ -28,7 +30,7 @@ export function Section({
           </p>
 
           {sg.items.map((item, j) => (
-            <Row key={j} item={item} t={t} />
+            <Row key={j} item={item} t={t} currentLang={currentLang} />
           ))}
         </div>
       ))}

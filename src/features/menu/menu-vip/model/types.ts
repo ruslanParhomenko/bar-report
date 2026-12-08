@@ -1,3 +1,4 @@
+import { NAME_TRANSLATIONS } from "@/features/menu/menu-vip/model/constants";
 import { DataMenu } from "@/features/setting/model/type";
 import { ValueOf } from "next/dist/shared/lib/constants";
 
@@ -22,3 +23,4 @@ export interface PageStructure {
 }
 
 export type LocalTranslateFn = (key: string) => string;
+export type CurrentLang = keyof typeof NAME_TRANSLATIONS;

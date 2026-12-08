@@ -16,9 +16,9 @@ export default function CashMonthHeader({
   return (
     <TableHeader>
       <TableRow>
-        <TableCell className="bg-background sticky left-0 md:bg-transparent"></TableCell>
+        <TableCell className="bg-background sticky left-0 w-16 md:bg-transparent" />
 
-        <TableCell>{month}</TableCell>
+        <TableCell className="w-30">{month}</TableCell>
 
         <MonthDaysCells
           selectedDay={selectedDay}

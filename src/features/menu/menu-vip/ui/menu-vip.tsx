@@ -7,10 +7,15 @@ import SinglePage from "@/features/menu/menu-vip/ui/menu-page";
 import { DataMenu } from "@/features/setting/model/type";
 import { ValueOf } from "next/dist/shared/lib/constants";
 import { LOCAL_TRANSLATIONS, PAGE_1, PAGE_2, PAGE_3 } from "../model/constants";
-import { LocalTranslateFn, MenuSection, PageStructure } from "../model/types";
+import {
+  CurrentLang,
+  LocalTranslateFn,
+  MenuSection,
+  PageStructure,
+} from "../model/types";
 
 export default function MenuVipPage({ data }: { data: DataMenu | null }) {
-  const [currentLang, setCurrentLang] = useState<string>("ru");
+  const [currentLang, setCurrentLang] = useState<CurrentLang>("ru");
 
   const globalT = useTranslations("Menu");
 
@@ -112,7 +117,7 @@ export default function MenuVipPage({ data }: { data: DataMenu | null }) {
         {["ru", "en", "he", "tr"].map((lang) => (
           <button
             key={lang}
-            onClick={() => setCurrentLang(lang)}
+            onClick={() => setCurrentLang(lang as CurrentLang)}
             className={`cursor-pointer rounded text-xs uppercase transition-all ${
               currentLang === lang ? "text-rd font-bold" : "text-bl"
             }`}
@@ -135,6 +140,7 @@ export default function MenuVipPage({ data }: { data: DataMenu | null }) {
               label={i === 0 ? "Page 1" : "Page 2"}
               t={localT}
               isRtl={isRtl}
+              currentLang={currentLang}
             />
           </div>
         ))}

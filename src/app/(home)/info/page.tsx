@@ -1,8 +1,15 @@
+import { InsufficientRights } from "@/components/wrapper/insufficient-rights";
+import { INFO_MAIN_ROUTE } from "@/constants/route-tag";
 import {
   getDataPriceList,
   getDataStatusParameters,
 } from "@/features/setting/actions/get-data-json";
-import { InfoPage } from "@/features/staff/info";
+import StatusMenu from "@/features/staff/info/ui/menu-status";
+import {
+  PriceListBarTable,
+  PriceListCucinaTable,
+} from "@/features/staff/info/ui/price-list-table";
+import { requireTabAccess } from "@/lib/access";
 
 export default async function Page({
   searchParams,
@@ -12,23 +19,26 @@ export default async function Page({
   const { tab } = await searchParams;
   if (!tab) return null;
 
-  const [priceList, dataStatusParameters] = await Promise.allSettled([
-    getDataPriceList(),
-    getDataStatusParameters(),
-  ]);
+  const { user } = await requireTabAccess(INFO_MAIN_ROUTE, tab);
 
-  const priceListData =
-    priceList.status === "fulfilled" ? priceList.value : null;
-  const dataStatusParametersData =
-    dataStatusParameters.status === "fulfilled"
-      ? dataStatusParameters.value
-      : null;
+  if (!user) {
+    return <InsufficientRights />;
+  }
 
-  return (
-    <InfoPage
-      priceList={priceListData}
-      dataStatusParameters={dataStatusParametersData}
-      tab={tab}
-    />
-  );
+  if (tab === "statusMenu") {
+    const dataStatusParameters = await getDataStatusParameters();
+    return <StatusMenu data={dataStatusParameters} />;
+  }
+
+  if (tab === "price-list-bar") {
+    const priceList = await getDataPriceList();
+    return <PriceListBarTable data={priceList} />;
+  }
+
+  if (tab === "price-list-cucina") {
+    const priceList = await getDataPriceList();
+    return <PriceListCucinaTable data={priceList} />;
+  }
+
+  return null;
 }

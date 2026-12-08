@@ -3,7 +3,7 @@ import { OrnamentBorder } from "@/components/wrapper/ornament-border";
 import { PrinterIcon } from "lucide-react";
 import { useRef } from "react";
 import { useReactToPrint } from "react-to-print";
-import { LocalTranslateFn, PageStructure } from "../model/types";
+import { CurrentLang, LocalTranslateFn, PageStructure } from "../model/types";
 import { ColCover } from "./col-cover";
 import { ColSingle } from "./col-single";
 
@@ -12,11 +12,13 @@ export default function SinglePage({
   label,
   t,
   isRtl,
+  currentLang,
 }: {
   page: PageStructure;
   label: string;
   t: LocalTranslateFn;
   isRtl: boolean;
+  currentLang: CurrentLang;
 }) {
   const printRef = useRef<HTMLDivElement>(null);
 
@@ -61,7 +63,7 @@ export default function SinglePage({
 
             return (
               <OrnamentBorder key={`${col.id}-${i}`}>
-                <ColSingle col={col} t={t} />
+                <ColSingle col={col} t={t} currentLang={currentLang} />
               </OrnamentBorder>
             );
           })}

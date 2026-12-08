@@ -492,3 +492,11 @@ export const PAGE_3 = [
 ] as const;
 
 export const PAGE_4 = ["cover"] as const;
+
+export const NAME_TRANSLATIONS = {
+  ru: "nameRu",
+  en: "nameEn",
+  ro: "nameRo",
+  tr: "nameTr",
+  he: "nameHe",
+} as const;
