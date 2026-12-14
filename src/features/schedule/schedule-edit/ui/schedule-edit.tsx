@@ -84,7 +84,6 @@ export function ScheduleEdit({
 
         <ScheduleBodyEdit
           selectedDay={selectedDay}
-
           fields={fields}
           selectedEmployees={selectedEmployees}
           setSelectedDay={setSelectedDay}

@@ -37,13 +37,12 @@ export default async function Page({
 
   const scheduleData = schedulesData?.find((s) => s.id === tab) ?? null;
 
-  if (!scheduleData) return null;
-
   return (
     <SchedulePage
       schedule={scheduleData}
       isAdmin={isAdmin}
       employees={employees.status === "fulfilled" ? employees.value : []}
+      tab={tab}
     />
   );
 }

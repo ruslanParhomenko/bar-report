@@ -10,12 +10,13 @@ import { GetScheduleData } from "./schedule-edit/model/type";
 import { ScheduleView } from "./schedule-view";
 
 type Props = {
-  schedule: GetScheduleData;
+  schedule: GetScheduleData | null;
   employees: Employee[];
   isAdmin: boolean;
+  tab: string;
 };
 
-export function SchedulePage({ schedule, employees, isAdmin }: Props) {
+export function SchedulePage({ schedule, employees, isAdmin, tab }: Props) {
   const { isEdit } = useEdit();
   const isMobile = useIsMobile();
   const { handlers } = useTabSwipeNavigation();
@@ -24,7 +25,7 @@ export function SchedulePage({ schedule, employees, isAdmin }: Props) {
     <AnimatePresence mode="wait" initial={false}>
       <motion.div
         {...(!isMobile ? handlers : {})}
-        key={`${schedule.id}-${isEdit ? "edit" : "view"}`}
+        key={`${schedule?.id}-${isEdit ? "edit" : "view"}`}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -37,16 +38,12 @@ export function SchedulePage({ schedule, employees, isAdmin }: Props) {
         {isEdit && isAdmin ? (
           <ScheduleEdit
             schedule={schedule}
-            tab={schedule.id}
+            tab={tab}
             employees={employees}
             isAdmin={isAdmin}
           />
         ) : schedule ? (
-          <ScheduleView
-            schedule={schedule}
-            tab={schedule.id}
-            isAdmin={isAdmin}
-          />
+          <ScheduleView schedule={schedule} tab={tab} isAdmin={isAdmin} />
         ) : (
           <div className="flex h-[70dvh] items-center justify-center">
             <p className="text-center">No schedule found</p>
