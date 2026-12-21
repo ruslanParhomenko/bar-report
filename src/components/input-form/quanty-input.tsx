@@ -5,19 +5,21 @@ export const parseQty = (v: unknown) => {
   return Number.isFinite(n) ? n : 0;
 };
 
-const formatQty = (v: unknown) => {
-  const s = String(v ?? "").trim();
-  return s === "" ? "" : parseQty(s).toFixed(4);
-};
-
 export function QuantityInput({
   fieldName,
   className,
+  numberOfDecimals = 4,
 }: {
   fieldName: string;
   className?: string;
+  numberOfDecimals?: number;
 }) {
   const { control } = useFormContext();
+
+  const formatQty = (v: unknown) => {
+    const s = String(v ?? "").trim();
+    return s === "" ? "" : parseQty(s).toFixed(numberOfDecimals);
+  };
 
   return (
     <Controller

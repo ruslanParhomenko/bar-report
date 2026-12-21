@@ -5,6 +5,7 @@ import {
   CREATE_EMPLOYEE_MAIN_ROUTE,
   CREATE_USER_MAIN_ROUTE,
   PENALTY_UPDATE_MAIN_ROUTE,
+  PRODUCT_EDIT_MAIN_ROUTE,
 } from "@/constants/route-tag";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useState } from "react";
@@ -21,6 +22,7 @@ const EDIT_PATHS = new Set([
   CREATE_USER_MAIN_ROUTE,
   PENALTY_UPDATE_MAIN_ROUTE,
   CARD_EDIT_MAIN_ROUTE,
+  PRODUCT_EDIT_MAIN_ROUTE,
 ]);
 
 const EditContext = createContext<EditContextType | null>(null);

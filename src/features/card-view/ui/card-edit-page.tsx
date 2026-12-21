@@ -25,9 +25,11 @@ import SelectFieldWithSearch from "@/components/input-form/select-with-search";
 import TextInput from "@/components/input-form/text-input";
 import SelectInput from "@/components/select/select-input";
 import FormWrapper from "@/components/wrapper/form-wrapper";
+import { ADMIN } from "@/constants/roles";
 import useCardForm from "@/features/card-view/hooks/use-card-form";
 import { CATEGORY } from "@/features/card-view/model/constants";
 import { ProductType } from "@/features/products/model/type";
+import { useSession } from "next-auth/react";
 
 export default function CardEditPage({
   dataCardById,
@@ -37,6 +39,10 @@ export default function CardEditPage({
   products: ProductType[];
 }) {
   const { form, recipeArray, onSubmit } = useCardForm({ dataCardById });
+
+  const { data } = useSession();
+
+  const isAdmin = data?.user?.role === ADMIN;
 
   const category =
     useWatch({
@@ -125,8 +131,6 @@ export default function CardEditPage({
     setTimeout(() => form.setFocus(`recipe.${idx}.nameId`), 0);
   }, [recipeArray, form]);
 
-  // фокус при открытии, если данных нет
-
   useEffect(() => {
     if (!dataCardById) {
       setTimeout(() => form.setFocus("recipe.0.nameId"), 0);
@@ -148,6 +152,10 @@ export default function CardEditPage({
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [handleAddRow]);
+
+  if (!isAdmin) {
+    return null;
+  }
 
   return (
     <FormWrapper

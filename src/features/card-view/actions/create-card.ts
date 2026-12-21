@@ -1,5 +1,6 @@
 "use server";
 
+import { invalidateEverywhere } from "@/app/actions/invalidateEverywhere/invalidate-everywhere";
 import { TECH_CARD_ACTION_TAG } from "@/constants/action-tag";
 import { CalculationCardType } from "@/features/card-view/model/schema";
 import { dbCardAdmin } from "@/lib/firebase-admin-card";
@@ -32,6 +33,8 @@ export async function createCard(data: CalculationCardType) {
   });
 
   updateTag(actionTag);
+
+  await invalidateEverywhere(actionTag);
 
   return docRef.id;
 }

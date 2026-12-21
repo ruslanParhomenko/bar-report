@@ -6,6 +6,7 @@ export async function invalidateEverywhere(tag: string) {
     "https://menu-vip.vercel.app/api/revalidate",
     "https://swap-2012.netlify.app/api/revalidate",
     "https://report-staff.netlify.app/api/revalidate",
+    "https://card-tech.netlify.app/api/revalidate",
   ];
 
   await Promise.all(

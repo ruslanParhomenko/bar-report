@@ -129,6 +129,11 @@ export default function ActionButtons({
           />
         </button>
       )}
+      {has("send") && (
+        <button type="submit" form={formId} className={iconCn}>
+          <SendIcon size={size ?? 18} strokeWidth={1.5} />
+        </button>
+      )}
       {has("print") && <PrintButton className={iconCn} size={size} />}
       {has("print-portrait") && (
         <PrintButton className={iconCn} size={size} mode="portrait" />
@@ -154,11 +159,7 @@ export default function ActionButtons({
           url={urlForExit}
         />
       )}
-      {has("send") && (
-        <button type="submit" form={formId} className={iconCn}>
-          <SendIcon size={size ?? 18} strokeWidth={1.5} />
-        </button>
-      )}
+
       {has("reset") && (
         <ResetButton
           className={iconCn}

@@ -63,6 +63,7 @@ export default function TechCardPage({
 
   const [ref, width] = useWidth<HTMLDivElement>();
   const [activeTab, setActiveTab] = useState<string>("all");
+  const [search, setSearch] = useState("");
 
   const categories = useMemo(
     () => Array.from(new Set(data.map((c) => c.category).filter(Boolean))),
@@ -80,7 +81,7 @@ export default function TechCardPage({
   };
 
   return (
-    <div ref={ref} className="mt-2 h-[90dvh] w-full overflow-auto">
+    <div ref={ref} className="mt-1 h-[90dvh] w-full overflow-auto">
       <div className="flex min-h-full flex-col">
         <div
           className="grid gap-4"
@@ -91,40 +92,54 @@ export default function TechCardPage({
           {columns.map((items, colIndex) => (
             <Table key={colIndex} className="table-auto">
               <TableBody>
-                {items.map((card, index) => (
-                  <TableRow
-                    key={card.id || `${colIndex}-${index}`}
-                    className="hover:bg-muted hover:[&>td]:text-rd! [&>td]:py-1"
-                  >
-                    <TableCell className="text-muted-foreground text-xs md:px-1">
-                      {colIndex * rows + index + 1}
-                    </TableCell>
-                    <TableCell
-                      className="text-gr cursor-pointer truncate px-1 text-xs"
-                      onClick={() => handleView(card.id)}
+                {items
+                  .filter(
+                    (card) =>
+                      search === "" || card.id.includes(search.toLowerCase()),
+                  )
+                  .map((card, index) => (
+                    <TableRow
+                      key={card.id || `${colIndex}-${index}`}
+                      className="hover:bg-muted hover:[&>td]:text-rd! [&>td]:py-1"
                     >
-                      {card.name.slice(0, 18) +
-                        (card.name.length > 18 ? "..." : "")}
-                    </TableCell>
-                    <TableCell className="text-[10px] md:px-1">
-                      {card.weight}
-                    </TableCell>
-                    <TableCell className="text-bl text-xs md:px-1">
-                      {card.id || "-"}
-                    </TableCell>
-                  </TableRow>
-                ))}
+                      <TableCell className="text-muted-foreground text-xs md:px-1">
+                        {colIndex * rows + index + 1}
+                      </TableCell>
+                      <TableCell
+                        className="text-gr cursor-pointer truncate px-1 text-xs"
+                        onClick={() => handleView(card.id)}
+                      >
+                        {card.name.slice(0, 18) +
+                          (card.name.length > 18 ? "..." : "")}
+                      </TableCell>
+                      <TableCell className="text-[10px] md:px-1">
+                        {card.weight}
+                      </TableCell>
+                      <TableCell className="text-bl text-xs md:px-1">
+                        {card.id || "-"}
+                      </TableCell>
+                    </TableRow>
+                  ))}
               </TableBody>
             </Table>
           ))}
         </div>
         <div className="bg-background sticky bottom-0 z-10 mt-auto flex items-center justify-center">
-          <NameFilter
-            names={["all", ...categories] as readonly string[]}
-            activeName={activeTab}
-            onChange={(name) => setActiveTab(name)}
-            isVisible={true}
-          />
+          <div className="my-0.5 w-full md:grid md:grid-cols-[60px_1fr]">
+            <input
+              type="text"
+              placeholder="...search"
+              onChange={(e) => setSearch(e.target.value)}
+              className="text-rd w-40 px-1 text-xs outline-none focus:ring-0 focus:outline-none focus-visible:ring-0"
+            />
+            <NameFilter
+              names={["all", ...categories] as readonly string[]}
+              activeName={activeTab}
+              onChange={(name) => setActiveTab(name)}
+              isVisible={true}
+              className="pb-0!"
+            />
+          </div>
         </div>
       </div>
     </div>

@@ -23,7 +23,7 @@ export default function OrderPage({
 
   return (
     <FormWrapper form={form} onSubmit={onSubmit}>
-      <div className="columns-1 md:columns-3 lg:columns-5 xl:columns-6">
+      <div className="columns-1 md:columns-3 lg:columns-5 xl:columns-6 print:columns-6">
         {allKeys.map((key) => (
           <div key={key} className="break-inside-avoid">
             <OrderCardWrapper data={data[key]} name={key} />
