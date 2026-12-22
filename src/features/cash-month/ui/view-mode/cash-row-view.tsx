@@ -1,7 +1,10 @@
 import { TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { ROW_CASH_DATA } from "@/features/cash-month/model/constants";
 import { GetCashData } from "@/features/cash-month/model/type";
-import { CashSection } from "@/features/cash-month/ui/view-mode/cash-body-view";
+import {
+  CashSection,
+  CashSubSection,
+} from "@/features/cash-month/ui/view-mode/cash-body-view";
 import { useMonthDays } from "@/hooks/use-month-days";
 import { cn } from "@/lib/utils";
 import { formatNumber } from "@/utils/format-number";
@@ -22,6 +25,7 @@ export default function CashRowView({
   withTotal = true,
   withTotalByDay = true,
   diffRowSection,
+  diffRowSubSection,
 }: {
   rowsSection: CashSection;
   dataCash: GetCashData["cashData"] | undefined;
@@ -29,6 +33,7 @@ export default function CashRowView({
   withTotal?: boolean;
   withTotalByDay?: boolean;
   diffRowSection?: CashSection;
+  diffRowSubSection?: CashSubSection[];
 }) {
   const { monthDays } = useMonthDays();
 
@@ -38,11 +43,29 @@ export default function CashRowView({
   const diffRowBySection =
     diffRowSection && ROW_GROUP_BY_SECTIONS?.[diffRowSection];
 
+  const diffRowBySubSection =
+    diffRowSubSection &&
+    ROW_GROUP_BY_SECTIONS?.["1c"]?.filter((row) =>
+      diffRowSubSection.includes(row.key as CashSubSection),
+    );
+
   if (!rowsBySection) return null;
 
   const diffSectionTotal =
     diffRowBySection &&
     diffRowBySection?.reduce(
+      (acc, row) =>
+        acc +
+        (rowCashData?.[row.key]?.reduce(
+          (sum, val) => sum + Number(val || 0),
+          0,
+        ) ?? 0),
+      0,
+    );
+
+  const diffSubSectionTotal =
+    diffRowBySubSection &&
+    diffRowBySubSection?.reduce(
       (acc, row) =>
         acc +
         (rowCashData?.[row.key]?.reduce(
@@ -64,6 +87,10 @@ export default function CashRowView({
     ) ?? 0;
 
   const diff = diffRowSection ? sectionTotal - (diffSectionTotal ?? 0) : null;
+
+  const diffBySubSection = diffRowSubSection
+    ? sectionTotal - (diffSubSectionTotal ?? 0)
+    : null;
 
   return (
     <TableBody className="hover:[&_tr]:border-foreground/30 [&_tr]:transition-colors">
@@ -126,8 +153,13 @@ export default function CashRowView({
 
       <TableRow className="h-10 border-0 [&>td]:py-0.5 [&>td]:align-top">
         <TableCell className="text-bl pr-2! text-right text-xs font-bold">
-          {withTotal && formatNumber(sectionTotal)}
-          {diffRowSection && !withTotal && formatNumber(diff)}
+          <div className="flex flex-col">
+            <span>{withTotal && formatNumber(sectionTotal)}</span>
+            <span>{diffRowSection && !withTotal && formatNumber(diff)}</span>
+            <span className="text-rd/30 text-[10px]">
+              {diffRowSubSection && formatNumber(diffBySubSection)}
+            </span>
+          </div>
         </TableCell>
 
         <TableCell className="bg-background sticky left-0 text-left font-bold md:bg-transparent" />
@@ -143,6 +175,15 @@ export default function CashRowView({
             0,
           );
 
+          const dayTotalByDiffSubSection = diffRowBySubSection?.reduce(
+            (sum, row) => sum + Number(rowCashData?.[row.key]?.[dayIndex] || 0),
+            0,
+          );
+
+          const diffBySubSection = dayTotalByDiffSubSection
+            ? dayTotal - dayTotalByDiffSubSection
+            : "";
+
           const diffByDay = dayTotalByDiffSection
             ? dayTotal - dayTotalByDiffSection
             : "";
@@ -157,8 +198,15 @@ export default function CashRowView({
                 isSelected && withTotalByDay && "text-rd font-bold",
               )}
             >
-              {withTotalByDay && formatNumber(dayTotal)}
-              {diffRowSection && !withTotalByDay && formatNumber(diffByDay)}
+              <div className="flex flex-col">
+                <span>{withTotalByDay && formatNumber(dayTotal)}</span>
+                <span>
+                  {diffRowSection && !withTotalByDay && formatNumber(diffByDay)}
+                </span>
+                <span className="text-rd/30 text-[10px]">
+                  {diffRowSubSection && formatNumber(diffBySubSection)}
+                </span>
+              </div>
             </TableCell>
           );
         })}

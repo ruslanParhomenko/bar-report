@@ -3,6 +3,9 @@ import CashRowView from "@/features/cash-month/ui/view-mode/cash-row-view";
 
 export type CashSection =
   "1c" | "cash" | "visa" | "visa-terminal" | "nbm" | "coll";
+
+export type CashSubSection =
+  "visaCasinoBarByDay" | "banquetBarByDay" | "diffBuffet";
 export type CashItem = {
   key: string;
   label: string;
@@ -31,6 +34,7 @@ export function CashMonthBodyView({
       />
       <CashRowView
         rowsSection={"cash"}
+        diffRowSubSection={["diffBuffet", "banquetBarByDay"]}
         dataCash={dataCash}
         selectedDay={selectedDay}
       />
