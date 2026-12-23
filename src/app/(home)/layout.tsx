@@ -1,4 +1,4 @@
-import PumpkinSnow from "@/components/decor/pumpkin-snow";
+import Snowfall from "@/components/decor/snowfall";
 import ActionBar from "@/components/home-layout/footer-bar/footer-bar";
 import HeaderBar from "@/components/home-layout/header-bar/header-bar";
 import SidebarNav from "@/components/home-layout/side-bar/sidebar-nav";
@@ -25,7 +25,8 @@ export default async function HomeLayout({
                 <HeaderBar />
 
                 <ScreenshotWrapper>
-                  <PumpkinSnow count={25} />
+                  {/* <PumpkinSnow count={25} /> */}
+                  <Snowfall count={200} speed={0.7} wind={-15} />
                   {children}
                 </ScreenshotWrapper>
 
