@@ -26,7 +26,7 @@ export default async function HomeLayout({
 
                 <ScreenshotWrapper>
                   {/* <PumpkinSnow count={25} /> */}
-                  <Snowfall count={200} speed={0.7} wind={-15} />
+                  <Snowfall count={200} speed={0.7} wind={-15} mouseForce={2} />
                   {children}
                 </ScreenshotWrapper>
 
