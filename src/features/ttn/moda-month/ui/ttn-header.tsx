@@ -4,12 +4,8 @@ import { useMonthDays } from "@/hooks/use-month-days";
 
 export default function TtnHeaderTable({
   setItemSearch,
-  selectedDay,
-  setSelectedDay,
 }: {
   setItemSearch: (itemSearch: string) => void;
-  selectedDay: number;
-  setSelectedDay: (day: number) => void;
 }) {
   const { monthDays, month } = useMonthDays();
   return (
@@ -23,17 +19,12 @@ export default function TtnHeaderTable({
             type="text"
             placeholder="...search"
             onChange={(e) => setItemSearch(e.target.value)}
-            className="w-12 px-1 outline-none focus:ring-0 focus:outline-none focus-visible:ring-0"
+            className="w-11 px-1 outline-none focus:ring-0 focus:outline-none focus-visible:ring-0"
           ></input>
         </TableCell>
         <TableCell />
 
-        <MonthDaysCells
-          selectedDay={selectedDay}
-          setSelectedDay={setSelectedDay}
-          monthDays={monthDays}
-          className="min-w-9.5"
-        />
+        <MonthDaysCells monthDays={monthDays} className="min-w-7" />
       </TableRow>
     </TableHeader>
   );

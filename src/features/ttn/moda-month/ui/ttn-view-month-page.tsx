@@ -1,6 +1,6 @@
 "use client";
-import TtnViewBodyTable from "@/features/finance/ttn/moda-month/ui/ttn-view-body";
-import TtnViewFooterTable from "@/features/finance/ttn/moda-month/ui/ttn-view-footer";
+import TtnViewBodyTable from "@/features/ttn/moda-month/ui/ttn-view-body";
+import TtnViewFooterTable from "@/features/ttn/moda-month/ui/ttn-view-footer";
 import { useMonthDays } from "@/hooks/use-month-days";
 import { useState } from "react";
 import { GetTTNData } from "../model/type";
@@ -18,15 +18,10 @@ export function TtnViewMonthPage({ dataTtn }: { dataTtn: GetTTNData | null }) {
 
   return (
     <table className="w-full">
-      <TtnHeaderTable
-        setItemSearch={setItemSearch}
-        selectedDay={selectedDay}
-        setSelectedDay={setSelectedDay}
-      />
+      <TtnHeaderTable setItemSearch={setItemSearch} />
       <TtnViewBodyTable
         data={dataTtn.ttnData}
         normalizedSearch={normalizedSearch}
-        setSelectedDay={setSelectedDay}
       />
       <TtnViewFooterTable
         rowSuppliers={dataTtn.ttnData.rowSuppliers}

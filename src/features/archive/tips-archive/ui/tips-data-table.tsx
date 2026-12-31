@@ -90,7 +90,7 @@ export default function TipsArchiveMatrix({
 
           return (
             <TableRow
-              key={name}
+              key={`${name}-${rowIndex}`}
               className="group hover:bg-muted-foreground/10 [&>td]:border-x"
             >
               <TableCell className="bg-background text-gn group-hover:text-rd sticky left-0 z-10 border-l-0! px-1 text-xs md:bg-transparent">

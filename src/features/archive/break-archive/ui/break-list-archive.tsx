@@ -17,7 +17,7 @@ export function BreakListArchive({ data }: { data: GetBreakData[] }) {
       {sortedData.map((item, index) => {
         return (
           <Collapsible key={item.id} defaultOpen={index === 0}>
-            <Card className="bg-background! my-2 cursor-pointer shadow-none md:m-2">
+            <Card className="bg-background! cursor-pointer shadow-none md:m-1">
               <CollapsibleTrigger asChild>
                 <CardTitle className="text-bl p-4 text-xs">
                   day: {item.id}

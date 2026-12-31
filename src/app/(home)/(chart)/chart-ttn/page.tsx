@@ -1,8 +1,8 @@
 import ChartTTNPage from "@/features/chart/chart-ttn/chart-ttn-page";
-import { getTTNByYear } from "@/features/finance/ttn/moda-month/actions/get-ttn-mode";
-import { getTtnNbmByYear } from "@/features/finance/ttn/nbm-month/actions/get-nbm-ttn";
-import { getProductsNbmByYear } from "@/features/finance/ttn/nbm-products/actions/get-nbm-products";
 import { getDataTTN } from "@/features/setting/actions/get-data-json";
+import { getTTNByYear } from "@/features/ttn/moda-month/actions/get-ttn-mode";
+import { getTtnNbmByYear } from "@/features/ttn/nbm-month/actions/get-nbm-ttn";
+import { getProductsNbmByYear } from "@/features/ttn/nbm-products/actions/get-nbm-products";
 
 export default async function Page({
   searchParams,

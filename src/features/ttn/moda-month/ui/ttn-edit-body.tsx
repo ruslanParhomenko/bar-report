@@ -99,7 +99,7 @@ export default function TtnEditBodyTable({
               <TableCell className="bg-background sticky left-0 p-0 pl-1 text-start md:bg-transparent">
                 <span
                   className={cn(
-                    "hover-cell w-11 truncate font-semibold text-green-600",
+                    "hover-cell w-10 truncate font-semibold text-green-600",
                     isRowByCurrentDay && "text-rd",
                   )}
                 >

@@ -7,11 +7,9 @@ import { TTNForm } from "../model/schema";
 export default function TtnViewBodyTable({
   data,
   normalizedSearch,
-  setSelectedDay,
 }: {
   data: TTNForm;
   normalizedSearch: string;
-  setSelectedDay: (day: number) => void;
 }) {
   const { monthDays } = useMonthDays();
 
@@ -64,7 +62,7 @@ export default function TtnViewBodyTable({
               <TableCell className="bg-background sticky left-0 text-start md:bg-transparent">
                 <span
                   className={cn(
-                    "hover-cell w-12 truncate pl-0.5 font-semibold text-green-600",
+                    "hover-cell w-11 truncate pl-0.5 font-semibold text-green-600",
                     isRowByCurrentDay && "text-rd",
                   )}
                 >

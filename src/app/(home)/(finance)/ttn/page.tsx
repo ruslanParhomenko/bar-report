@@ -1,11 +1,11 @@
-import { getTTNByYear } from "@/features/finance/ttn/moda-month/actions/get-ttn-mode";
-import { getTtnNbmByYear } from "@/features/finance/ttn/nbm-month/actions/get-nbm-ttn";
-import { getProductsNbmByYear } from "@/features/finance/ttn/nbm-products/actions/get-nbm-products";
-import TTNPage from "@/features/finance/ttn/ttn-page";
 import {
   getDataOrderProducts,
   getDataTTN,
 } from "@/features/setting/actions/get-data-json";
+import { getTTNByYear } from "@/features/ttn/moda-month/actions/get-ttn-mode";
+import { getTtnNbmByYear } from "@/features/ttn/nbm-month/actions/get-nbm-ttn";
+import { getProductsNbmByYear } from "@/features/ttn/nbm-products/actions/get-nbm-products";
+import TTNPage from "@/features/ttn/ttn-page";
 
 export default async function Page({
   searchParams,

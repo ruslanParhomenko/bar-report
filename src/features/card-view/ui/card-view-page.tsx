@@ -72,7 +72,7 @@ export default function CardViewPage({
   }, [isEdit, id]);
 
   return (
-    <section className="bg-background text-foreground mx-auto flex h-full w-[210mm] max-w-full flex-col overflow-auto px-[10mm] py-0.5 shadow-xl">
+    <section className="bg-background text-foreground mx-auto flex h-full max-w-full flex-col overflow-auto py-0.5 shadow-xl lg:w-[210mm] lg:px-[10mm]">
       <header className="shrink-0">
         <h1 className="my-3 text-xl leading-tight font-bold capitalize">
           {dataCardById?.name || "Без названия"}
@@ -94,7 +94,7 @@ export default function CardViewPage({
       </dl>
 
       <div className="mt-2 shrink-0">
-        <Table className="text-[12px]">
+        <Table className="table-auto text-[12px]">
           <TableHeader>
             <TableRow className="[&_th]:h-6">
               <TableHead colSpan={4} className="text-center"></TableHead>
@@ -109,11 +109,11 @@ export default function CardViewPage({
               </TableHead>
             </TableRow>
             <TableRow className="bg-muted/60 hover:bg-muted/60 [&>th]:h-7">
-              <TableHead className="w-8 text-center">№</TableHead>
-              <TableHead className="w-16">Код</TableHead>
-              <TableHead className="w-12 text-center">Ед.</TableHead>
-              <TableHead>Ингредиент</TableHead>
-              <TableHead className="text-gn/60 w-24 border-r pr-2 text-center">
+              <TableHead className="text-center lg:w-8">№</TableHead>
+              <TableHead className="lg:w-12">Код</TableHead>
+              <TableHead className="text-center lg:w-12">Ед.</TableHead>
+              <TableHead className="lg:w-12">Ингредиент</TableHead>
+              <TableHead className="text-gn/60 border-r pr-2 text-center lg:w-24">
                 1
                 {Object.keys(UNIT_LABEL).includes(
                   dataCardById?.weight ? dataCardById.weight : "",
@@ -121,7 +121,7 @@ export default function CardViewPage({
                   ? UNIT_LABEL[dataCardById?.weight as keyof typeof UNIT_LABEL]
                   : " порций"}
               </TableHead>
-              <TableHead className="text-gn w-24 pr-2 text-center">
+              <TableHead className="text-gn pr-2 text-center lg:w-24">
                 {dataCardById.portion}
                 {Object.keys(UNIT_LABEL).includes(
                   dataCardById?.weight ? dataCardById.weight : "",
@@ -129,7 +129,7 @@ export default function CardViewPage({
                   ? UNIT_LABEL[dataCardById?.weight as keyof typeof UNIT_LABEL]
                   : " порций"}
               </TableHead>
-              <TableHead className="w-24 pr-2 text-center">
+              <TableHead className="pr-2 text-center lg:w-24">
                 1
                 {Object.keys(UNIT_LABEL).includes(
                   dataCardById?.weight ? dataCardById.weight : "",
@@ -137,7 +137,7 @@ export default function CardViewPage({
                   ? UNIT_LABEL[dataCardById?.weight as keyof typeof UNIT_LABEL]
                   : " порций"}
               </TableHead>
-              <TableHead className="w-24 pr-2 text-center">
+              <TableHead className="pr-2 text-center lg:w-24">
                 {dataCardById.portion}
                 {Object.keys(UNIT_LABEL).includes(
                   dataCardById?.weight ? dataCardById.weight : "",
@@ -182,17 +182,17 @@ export default function CardViewPage({
                   <TableCell className="font-medium capitalize">
                     {r.name}
                   </TableCell>
-                  <TableCell className="text-gn text-center font-semibold tabular-nums">
+                  <TableCell className="text-gn/60 text-center tabular-nums">
                     {fmt(net)}
                   </TableCell>
-                  <TableCell className="text-gn/60 border-r text-center tabular-nums">
+                  <TableCell className="text-gn border-r text-center font-semibold tabular-nums">
                     {fmt(net * portions)}
                   </TableCell>
 
-                  <TableCell className="text-center font-semibold tabular-nums">
+                  <TableCell className="text-muted-foreground text-center tabular-nums">
                     {fmt(gross)}
                   </TableCell>
-                  <TableCell className="text-muted-foreground text-center tabular-nums">
+                  <TableCell className="text-center font-semibold tabular-nums">
                     {fmt(gross * portions)}
                   </TableCell>
                 </TableRow>
@@ -213,17 +213,17 @@ export default function CardViewPage({
                 <TableCell colSpan={4} className="text-center">
                   ИТОГО:
                 </TableCell>
-                <TableCell className="text-gn pr-2 text-center tabular-nums">
+                <TableCell className="text-gn/60 pr-2 text-center tabular-nums">
                   {fmt(totalNet)}
                 </TableCell>
-                <TableCell className="text-gn/60 border-r pr-2 text-center tabular-nums">
+                <TableCell className="text-gn border-r pr-2 text-center font-semibold tabular-nums">
                   {fmt(totalNet * portions)}
                 </TableCell>
 
-                <TableCell className="pr-2 text-center tabular-nums">
+                <TableCell className="text-muted-foreground pr-2 text-center tabular-nums">
                   {fmt(totalGross)}
                 </TableCell>
-                <TableCell className="text-muted-foreground pr-2 text-center tabular-nums">
+                <TableCell className="pr-2 text-center font-semibold tabular-nums">
                   {fmt(totalGross * portions)}
                 </TableCell>
               </TableRow>

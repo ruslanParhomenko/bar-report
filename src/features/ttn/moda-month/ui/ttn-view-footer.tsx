@@ -1,5 +1,5 @@
 import { TableCell, TableFooter, TableRow } from "@/components/ui/table";
-import { GetTTNData } from "@/features/finance/ttn/moda-month/model/type";
+import { GetTTNData } from "@/features/ttn/moda-month/model/type";
 import type { MonthDayType } from "@/utils/get-month-days";
 import { useMemo } from "react";
 

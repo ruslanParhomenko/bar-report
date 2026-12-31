@@ -8,10 +8,10 @@ import {
   MonthPicker,
   MonthRange,
 } from "@/components/input-controlled/month-range";
-import { GetTTNData } from "@/features/finance/ttn/moda-month/model/type";
-import { GetTtnNbmData } from "@/features/finance/ttn/nbm-month/model/type";
-import { GetNbmProductsData } from "@/features/finance/ttn/nbm-products/model/type";
 import { DataTTN } from "@/features/setting/model/type";
+import { GetTTNData } from "@/features/ttn/moda-month/model/type";
+import { GetTtnNbmData } from "@/features/ttn/nbm-month/model/type";
+import { GetNbmProductsData } from "@/features/ttn/nbm-products/model/type";
 import { useMonthDays } from "@/hooks/use-month-days";
 import { MONTHS } from "@/utils/get-month-days";
 import { toggleBarVisibility } from "@/utils/toggle-bar-visibility";

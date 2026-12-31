@@ -61,7 +61,12 @@ export default function CashFooterEdit() {
 
   const remainingCash = cash - visa - bank - nbm;
   const remainingCashBuffet = cashBuffet - visaBuffet - bankBuffet - nbmBuffet;
-  const finalCash = Number(start241) + totalNbm - Number(z531) - Number(ao532);
+  const finalCash = (
+    Number(start241) +
+    totalNbm -
+    Number(z531) -
+    Number(ao532)
+  ).toFixed(2);
 
   return (
     <TableFooter>

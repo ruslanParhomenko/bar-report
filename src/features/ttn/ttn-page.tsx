@@ -1,8 +1,8 @@
 "use client";
 
-import { TtnEditMonthPage } from "@/features/finance/ttn/moda-month/ui/ttn-edit-month-page";
-import { TtnViewMonthPage } from "@/features/finance/ttn/moda-month/ui/ttn-view-month-page";
 import { DataOrderProducts, DataTTN } from "@/features/setting/model/type";
+import { TtnEditMonthPage } from "@/features/ttn/moda-month/ui/ttn-edit-month-page";
+import { TtnViewMonthPage } from "@/features/ttn/moda-month/ui/ttn-view-month-page";
 import { useEdit } from "@/providers/edit-provider";
 import { MONTHS } from "@/utils/get-month-days";
 import { useSearchParams } from "next/navigation";

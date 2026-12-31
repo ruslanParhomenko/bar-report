@@ -78,7 +78,7 @@ export default function TipsArchiveDataList({
           <Collapsible key={dayItem.id} defaultOpen={index === 0}>
             <Card
               key={index}
-              className="bg-background! my-2 cursor-pointer shadow-none md:m-2"
+              className="bg-background! cursor-pointer shadow-none md:m-1"
             >
               <CollapsibleTrigger asChild>
                 <CardTitle className="flex items-center justify-between p-4 text-xs">

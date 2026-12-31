@@ -90,11 +90,7 @@ export function TtnEditMonthPage({
   return (
     <FormWrapper form={form} onSubmit={onSubmit}>
       <table>
-        <TtnHeaderTable
-          setItemSearch={setItemSearch}
-          selectedDay={selectedDay}
-          setSelectedDay={setSelectedDay}
-        />
+        <TtnHeaderTable setItemSearch={setItemSearch} />
         <TtnEditBodyTable
           arrayRows={[...agentTTN]}
           normalizedSearch={normalizedSearch}
